@@ -70,7 +70,15 @@
     }
 %>
 
-
+<div style="margin-top: 20px; padding: 15px; border: 1px solid #ddd; background-color: #fcfcfc; border-radius: 8px; font-family: sans-serif;">
+    <h4 style="color: #0078d4; margin-top: 0;">🌐 Server Deployment Info</h4>
+    <hr style="border: 0; border-top: 1px solid #eee;">
+    <p><strong>Host Name:</strong> <%= java.net.InetAddress.getLocalHost().getHostName() %></p>
+    <p><strong>Server IP:</strong> <%= java.net.InetAddress.getLocalHost().getHostAddress() %></p>
+    <p><strong>LB Header (X-Forwarded-For):</strong> ${header["x-forwarded-for"] != null ? header["x-forwarded-for"] : "None"}</p>
+    <p><strong>Azure Availability Zone:</strong> <span style="color: #d9534f;"><%= awsZone %></span></p>
+    <p><strong>Database Host (@@hostname):</strong> <%= dbHost %></p>
+</div>
 
 <%-- Azure *************************************************************************** --%>
 <%--
@@ -111,7 +119,7 @@
     }
 --%>
 
-
+<%--
 <div style="margin-top: 20px; padding: 15px; border: 1px solid #ccc; background-color: #f9f9f9; border-radius: 5px;">
     <h4 style="color: #007bff;"> Server Deployment Info</h4>
     <p><strong>Host Name:</strong> <%= java.net.InetAddress.getLocalHost().getHostName() %></p>
@@ -120,6 +128,8 @@
     <p><strong>Azure Availability Zone:</strong> <%= azureZone %></p>
     <p><strong>DBHost:</strong> <%= dbHost %></p>
 </div>
+
+--%>
         <petclinic:pivotal/>
     </div>
 </div>
